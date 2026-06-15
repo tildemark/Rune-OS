@@ -1,0 +1,21 @@
+[package]
+name = "rune-os"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "rune-os"
+path = "src/main.rs"
+
+[dependencies]
+bootloader = "0.9"
+x86_64 = "0.14"
+pic8259 = "0.10"
+spin = "0.9"
+lazy_static = { version = "1.4", features = ["spin_no_std"] }
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
